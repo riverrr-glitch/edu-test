@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduAdmit | Direct School Admission Portal</title>
+  <meta name="description" content="Discover premier schools, apply for admissions online, and track your applications in real-time. Join the smartest admissions portal.">
+  
+  <!-- Premium Typography and Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+  
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Decorative Glowing Orbs -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Glass Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo" onclick="app.navigateTo('home')">
+        <div class="logo-icon">
+          <i class="ri-gradienter-line"></i>
+        </div>
+        <span class="logo-text">Edu<span>Admit</span></span>
+      </div>
+      <nav class="nav-links" id="nav-links">
+        <a href="#" class="nav-item active" id="nav-home" onclick="app.navigateTo('home')"><i class="ri-compass-3-line"></i> Explore</a>
+        <a href="#" class="nav-item" id="nav-school-register" onclick="app.navigateTo('school-register')"><i class="ri-hotel-line"></i> Register School</a>
+        <a href="#" class="nav-item" id="nav-student-apply" onclick="app.navigateTo('student-apply')"><i class="ri-user-add-line"></i> Apply Now</a>
+        <a href="#" class="nav-item" id="nav-track-status" onclick="app.navigateTo('track-status')"><i class="ri-radar-line"></i> Track Status</a>
+        <a href="#" class="nav-item" id="nav-school-portal" onclick="app.navigateTo('school-portal')"><i class="ri-dashboard-3-line"></i> School Portal</a>
+      </nav>
+      <div class="menu-toggle" id="menu-toggle" onclick="app.toggleMobileMenu()">
+        <i class="ri-menu-3-line"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+
+    <!-- ================= VIEW: HOME ================= -->
+    <section id="view-home" class="app-view active">
+      <!-- Hero Banner -->
+      <div class="hero-section">
+        <h1 class="hero-title">Your Future Starts Here. <br>Direct Admissions Simplified.</h1>
+        <p class="hero-subtitle">Connecting prestigious institutions with ambitious students. Search schools, submit registrations, and check admission statuses instantly.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="app.navigateTo('student-apply')">Apply for Admission <i class="ri-arrow-right-line"></i></button>
+          <button class="btn btn-secondary" onclick="app.navigateTo('school-register')">Register Your School <i class="ri-community-line"></i></button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics Dashboard -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-icon"><i class="ri-building-4-line"></i></div>
+          <div class="metric-info">
+            <h3 id="stat-schools-count">0</h3>
+            <p>Partnered Schools</p>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon"><i class="ri-group-line"></i></div>
+          <div class="metric-info">
+            <h3 id="stat-students-count">0</h3>
+            <p>Active Applicants</p>
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon"><i class="ri-checkbox-circle-line"></i></div>
+          <div class="metric-info">
+            <h3 id="stat-admitted-count">0</h3>
+            <p>Admissions Secured</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- School Filtering & Search -->
+      <div class="search-filter-container">
+        <div class="search-box">
+          <i class="ri-search-line search-icon"></i>
+          <input type="text" id="school-search-input" placeholder="Search by school name, city, curriculum..." oninput="app.filterSchools()">
+        </div>
+        
+        <div class="filter-controls">
+          <div class="filter-select-wrapper">
+            <select id="filter-curriculum" onchange="app.filterSchools()">
+              <option value="">All Boards / Curriculums</option>
+              <option value="CBSE">CBSE</option>
+              <option value="ICSE">ICSE</option>
+              <option value="IB">IB (International Baccalaureate)</option>
+              <option value="State Board">State Board</option>
+            </select>
+          </div>
+          
+          <div class="filter-select-wrapper">
+            <select id="filter-level" onchange="app.filterSchools()">
+              <option value="">All Grade Ranges</option>
+              <option value="primary">Nursery to Grade 5</option>
+              <option value="secondary">Grade 6 to Grade 10</option>
+              <option value="higher">Grade 11 to Grade 12</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- School Directory Listing -->
+      <div class="school-directory-section">
+        <div class="section-header-row">
+          <h2>Featured Institutions</h2>
+          <span class="count-badge" id="results-count">Showing all schools</span>
+        </div>
+        <div class="schools-grid" id="schools-grid">
+          <!-- Dynamic cards populated by Javascript -->
+        </div>
+        <div id="no-schools-view" class="empty-state hidden">
+          <i class="ri-search-eye-line"></i>
+          <h3>No institutions match your filters</h3>
+          <p>Try refining your search keyword or selecting a different board.</p>
+          <button class="btn btn-secondary" onclick="app.resetFilters()">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: SCHOOL REGISTER ================= -->
+    <section id="view-school-register" class="app-view">
+      <div class="form-container">
+        <div class="form-header">
+          <span class="form-badge">Institutional Partner</span>
+          <h2>Register Your School</h2>
+          <p>Join EduAdmit to accept digital applications directly from parents and students.</p>
+        </div>
+        
+        <form id="school-register-form" onsubmit="app.handleSchoolRegistration(event)">
+          <!-- General Details -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="ri-bank-line"></i> School Info</h3>
+            <div class="form-grid">
+              <div class="form-group col-span-2">
+                <label for="school-name">School Name <span class="required">*</span></label>
+                <input type="text" id="school-name" required placeholder="e.g. Apex STEM Academy">
+              </div>
+              <div class="form-group">
+                <label for="school-board">Curriculum/Board <span class="required">*</span></label>
+                <select id="school-board" required>
+                  <option value="" disabled selected>Select Curriculum</option>
+                  <option value="CBSE">CBSE</option>
+                  <option value="ICSE">ICSE</option>
+                  <option value="IB">IB</option>
+                  <option value="State Board">State Board</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="school-est">Established Year <span class="required">*</span></label>
+                <input type="number" id="school-est" required min="1800" max="2026" placeholder="e.g. 2005">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="school-desc">School Overview & Highlights <span class="required">*</span></label>
+              <textarea id="school-desc" required rows="4" placeholder="Briefly describe your school's vision, philosophy, and unique achievements..."></textarea>
+            </div>
+          </div>
+
+          <!-- Academic Options & Costs -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="ri-book-open-line"></i> Academics & Fees</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="school-grades">Grades Offered <span class="required">*</span></label>
+                <select id="school-grades" required>
+                  <option value="" disabled selected>Select Level Range</option>
+                  <option value="Nursery - Grade 5">Nursery to Grade 5 (Primary)</option>
+                  <option value="Grade 6 - Grade 10">Grade 6 to Grade 10 (Secondary)</option>
+                  <option value="Grade 11 - Grade 12">Grade 11 to Grade 12 (Higher Secondary)</option>
+                  <option value="Nursery - Grade 12">Nursery to Grade 12 (All Levels)</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="school-fees">Annual Fees (Est. Range) <span class="required">*</span></label>
+                <select id="school-fees" required>
+                  <option value="" disabled selected>Select Annual Fees</option>
+                  <option value="$1,000 - $3,000">$1,000 - $3,000</option>
+                  <option value="$3,000 - $6,000">$3,000 - $6,000</option>
+                  <option value="$6,000 - $12,000">$6,000 - $12,000</option>
+                  <option value="$12,000+">$12,000+</option>
+                </select>
+              </div>
+              
+              <div class="form-group col-span-2">
+                <label>Key Campus Facilities (Check all that apply)</label>
+                <div class="checkbox-grid">
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="facility" value="STEM Labs">
+                    <span class="checkmark"></span> STEM & Robotic Labs
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="facility" value="Sports Complex">
+                    <span class="checkmark"></span> Sports Complex & Gym
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="facility" value="Art Center">
+                    <span class="checkmark"></span> Visual Arts & Music Studio
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="facility" value="Digital Classrooms">
+                    <span class="checkmark"></span> Smart Digital Classrooms
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="facility" value="Hostel Facility">
+                    <span class="checkmark"></span> Residential Hostel
+                  </label>
+                  <label class="custom-checkbox">
+                    <input type="checkbox" name="facility" value="Transport">
+                    <span class="checkmark"></span> School Bus / Transport
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact & Cover Info -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="ri-map-pin-2-line"></i> Contact & Media</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="school-city">City <span class="required">*</span></label>
+                <input type="text" id="school-city" required placeholder="e.g. San Francisco">
+              </div>
+              <div class="form-group">
+                <label for="school-address">Full Address <span class="required">*</span></label>
+                <input type="text" id="school-address" required placeholder="e.g. 742 Evergreen Terrace">
+              </div>
+              <div class="form-group">
+                <label for="school-email">Contact Email <span class="required">*</span></label>
+                <input type="email" id="school-email" required placeholder="admissions@yourschool.edu">
+              </div>
+              <div class="form-group">
+                <label for="school-phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="school-phone" required placeholder="+1 (555) 019-2834">
+              </div>
+              <div class="form-group col-span-2">
+                <label for="school-theme">School Banner Theme Preset <span class="required">*</span></label>
+                <div class="theme-picker">
+                  <label class="theme-option">
+                    <input type="radio" name="school-theme" value="gradient-purple" checked>
+                    <span class="theme-preview theme-purple"></span> Violet Dream
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="school-theme" value="gradient-blue">
+                    <span class="theme-preview theme-blue"></span> Cyan Ocean
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="school-theme" value="gradient-emerald">
+                    <span class="theme-preview theme-emerald"></span> Emerald City
+                  </label>
+                  <label class="theme-option">
+                    <input type="radio" name="school-theme" value="gradient-amber">
+                    <span class="theme-preview theme-amber"></span> Sunset Gold
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Complete Registration <i class="ri-checkbox-circle-fill"></i></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: STUDENT APPLY ================= -->
+    <section id="view-student-apply" class="app-view">
+      <div class="form-container">
+        <div class="form-header">
+          <span class="form-badge">Student Admission Form</span>
+          <h2>Submit Admission Application</h2>
+          <p>Apply to any of our partner schools directly in a few simple steps.</p>
+        </div>
+
+        <form id="student-apply-form" onsubmit="app.handleStudentApplication(event)">
+          <!-- Select Institution -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="ri-building-line"></i> Select Institution</h3>
+            <div class="form-group">
+              <label for="apply-target-school">Target School <span class="required">*</span></label>
+              <div class="filter-select-wrapper">
+                <select id="apply-target-school" required>
+                  <option value="" disabled selected>Choose target school...</option>
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+              <p class="helper-text">School not listed? Encourage them to register on our portal first.</p>
+            </div>
+          </div>
+
+          <!-- Student Profile -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="ri-user-settings-line"></i> Student Details</h3>
+            <div class="form-grid">
+              <div class="form-group col-span-2">
+                <label for="student-name">Full Name <span class="required">*</span></label>
+                <input type="text" id="student-name" required placeholder="Student's full legal name">
+              </div>
+              <div class="form-group">
+                <label for="student-dob">Date of Birth <span class="required">*</span></label>
+                <input type="date" id="student-dob" required>
+              </div>
+              <div class="form-group">
+                <label for="student-gender">Gender <span class="required">*</span></label>
+                <select id="student-gender" required>
+                  <option value="" disabled selected>Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="student-grade">Grade / Class Applied For <span class="required">*</span></label>
+                <select id="student-grade" required>
+                  <option value="" disabled selected>Select Grade Level</option>
+                  <option value="Nursery">Nursery</option>
+                  <option value="Kindergarten">Kindergarten</option>
+                  <option value="Grade 1">Grade 1</option>
+                  <option value="Grade 3">Grade 3</option>
+                  <option value="Grade 5">Grade 5</option>
+                  <option value="Grade 6">Grade 6</option>
+                  <option value="Grade 8">Grade 8</option>
+                  <option value="Grade 10">Grade 10</option>
+                  <option value="Grade 11">Grade 11</option>
+                  <option value="Grade 12">Grade 12</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="student-prev-school">Previous School Name (If any)</label>
+                <input type="text" id="student-prev-school" placeholder="e.g. Valley Elementary School">
+              </div>
+            </div>
+          </div>
+
+          <!-- Parent Contact Info -->
+          <div class="form-section">
+            <h3 class="section-title"><i class="ri-contacts-line"></i> Guardian / Parent Contact</h3>
+            <div class="form-grid">
+              <div class="form-group col-span-2">
+                <label for="parent-name">Guardian Full Name <span class="required">*</span></label>
+                <input type="text" id="parent-name" required placeholder="Parent or primary guardian's name">
+              </div>
+              <div class="form-group">
+                <label for="parent-email">Email Address <span class="required">*</span></label>
+                <input type="email" id="parent-email" required placeholder="parent@mail.com">
+              </div>
+              <div class="form-group">
+                <label for="parent-phone">Active Phone Number <span class="required">*</span></label>
+                <input type="tel" id="parent-phone" required placeholder="+1 (555) 000-0000">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Submit Admission Application <i class="ri-send-plane-fill"></i></button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: TRACK STATUS ================= -->
+    <section id="view-track-status" class="app-view">
+      <div class="narrow-container">
+        <div class="form-header text-center">
+          <span class="form-badge">Application Status</span>
+          <h2>Track Admission Application</h2>
+          <p>Check the live progress of your submitted school application using your Reference ID or Email.</p>
+        </div>
+
+        <!-- Tracking Form -->
+        <div class="glass-card tracking-card">
+          <div class="form-group">
+            <label for="track-id">Application Reference ID or Parent Email</label>
+            <div class="search-box">
+              <i class="ri-article-line search-icon"></i>
+              <input type="text" id="track-id" placeholder="e.g. ADM-2026-X7Y8Z or parent@mail.com">
+              <button class="btn btn-primary track-btn" onclick="app.trackApplication()">Search</button>
+            </div>
+          </div>
+          
+          <div id="quick-track-list-wrapper" class="quick-track-list-wrapper hidden">
+            <p class="quick-track-title">Found applications linked to this search:</p>
+            <div id="quick-track-list" class="quick-track-list">
+              <!-- Dynamically populated if searching by email returns multiple -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tracking Output Details -->
+        <div id="tracking-result" class="tracking-result hidden">
+          <div class="result-header">
+            <div>
+              <h3 id="track-student-name">Jane Doe</h3>
+              <p class="ref-text">Reference: <span id="track-ref-id">ADM-2026-0000</span></p>
+            </div>
+            <div class="status-badge" id="track-status-badge">Pending</div>
+          </div>
+
+          <!-- Progress Stepper -->
+          <div class="stepper">
+            <div class="step" id="step-submitted">
+              <div class="step-bullet"><i class="ri-check-line"></i></div>
+              <div class="step-title">Submitted</div>
+              <div class="step-date" id="date-submitted">--/--/----</div>
+            </div>
+            <div class="step" id="step-review">
+              <div class="step-bullet"><i class="ri-loader-3-line"></i></div>
+              <div class="step-title">Under Review</div>
+              <div class="step-desc">Institution is evaluating credentials.</div>
+            </div>
+            <div class="step" id="step-decision">
+              <div class="step-bullet"><i class="ri-medal-line"></i></div>
+              <div class="step-title" id="decision-title">Final Decision</div>
+              <div class="step-desc" id="decision-desc">Status pending approval.</div>
+            </div>
+          </div>
+
+          <!-- Info Table -->
+          <div class="info-card">
+            <div class="info-row">
+              <span>Applying To:</span>
+              <strong id="track-school-name">Pinecrest Academy</strong>
+            </div>
+            <div class="info-row">
+              <span>Grade Applied:</span>
+              <strong id="track-grade">Grade 11</strong>
+            </div>
+            <div class="info-row">
+              <span>Parent / Guardian:</span>
+              <strong id="track-parent-name">John Doe</strong>
+            </div>
+            <div class="info-row">
+              <span>Contact:</span>
+              <strong id="track-contact">john.doe@email.com</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW: SCHOOL PORTAL ================= -->
+    <section id="view-school-portal" class="app-view">
+      <div class="portal-container">
+        
+        <!-- Portal Login/Selection Step -->
+        <div id="portal-gate" class="narrow-container">
+          <div class="form-header text-center">
+            <span class="form-badge">Institution Login</span>
+            <h2>School Management Portal</h2>
+            <p>Select your registered school from the directory to review and process received admission applications.</p>
+          </div>
+          
+          <div class="glass-card login-card">
+            <div class="form-group">
+              <label for="portal-school-select">Select Your School</label>
+              <div class="filter-select-wrapper">
+                <select id="portal-school-select" onchange="app.enterSchoolPortal()">
+                  <option value="" disabled selected>Select from list...</option>
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+            </div>
+            <p class="text-center text-muted">School not in the list? Navigate to <a href="#" onclick="app.navigateTo('school-register')">Register School</a> first.</p>
+          </div>
+        </div>
+
+        <!-- School Dashboard (Shown after selection) -->
+        <div id="school-dashboard" class="school-dashboard hidden">
+          <div class="dashboard-header">
+            <div class="dashboard-title-area">
+              <button class="btn btn-icon" onclick="app.exitSchoolPortal()"><i class="ri-arrow-left-line"></i> Logout</button>
+              <div>
+                <h2 id="dash-school-name">School Name</h2>
+                <p id="dash-school-meta">Established 2005 • CBSE Board</p>
+              </div>
+            </div>
+            
+            <div class="school-info-pill">
+              <i class="ri-phone-line"></i> <span id="dash-school-phone">+1 234 5678</span>
+            </div>
+          </div>
+
+          <!-- Dashboard Stats -->
+          <div class="dashboard-stats-grid">
+            <div class="stat-box">
+              <h4>Applications</h4>
+              <h2 id="dash-stat-total">0</h2>
+              <span class="stat-lbl">Grand Total</span>
+            </div>
+            <div class="stat-box stat-pending">
+              <h4>Pending Review</h4>
+              <h2 id="dash-stat-pending">0</h2>
+              <span class="stat-lbl">Action Required</span>
+            </div>
+            <div class="stat-box stat-approved">
+              <h4>Approved</h4>
+              <h2 id="dash-stat-approved">0</h2>
+              <span class="stat-lbl">Offers Accepted</span>
+            </div>
+            <div class="stat-box stat-rejected">
+              <h4>Declined</h4>
+              <h2 id="dash-stat-rejected">0</h2>
+              <span class="stat-lbl">Applications Rejected</span>
+            </div>
+          </div>
+
+          <!-- Applications Management Section -->
+          <div class="management-section">
+            <div class="management-header">
+              <h3>Admission Applications</h3>
+              <div class="search-box mini">
+                <i class="ri-filter-line search-icon"></i>
+                <select id="portal-filter-status" onchange="app.renderPortalApplications()">
+                  <option value="all">All Statuses</option>
+                  <option value="Pending" selected>Pending Action</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Applications Table -->
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Student Name</th>
+                    <th>Grade</th>
+                    <th>Parent / Contact</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="portal-applications-body">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Empty applications message -->
+            <div id="portal-empty-state" class="portal-empty-state hidden">
+              <i class="ri-inbox-archive-line"></i>
+              <h4>No matching applications found</h4>
+              <p>Check again later or adjust your status filter.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= VIEW: SCHOOL DETAILS MODAL ================= -->
+  <div id="school-detail-modal" class="modal-overlay hidden" onclick="app.closeSchoolModal(event)">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="app.closeSchoolModal(event)"><i class="ri-close-line"></i></button>
+      
+      <div id="modal-banner" class="modal-banner gradient-purple">
+        <h2 id="modal-school-name">Apex STEM Academy</h2>
+        <span class="modal-badge-board" id="modal-school-board">CBSE</span>
+      </div>
+
+      <div class="modal-content">
+        <p class="modal-desc" id="modal-school-desc">
+          High-end stem academy focusing on engineering, design patterns, and programming. Fully equipped classrooms.
+        </p>
+
+        <div class="modal-grid">
+          <div>
+            <h4>About the Campus</h4>
+            <ul class="modal-info-list">
+              <li><i class="ri-calendar-line"></i> <strong>Established:</strong> <span id="modal-school-est">2010</span></li>
+              <li><i class="ri-graduation-cap-line"></i> <strong>Grades:</strong> <span id="modal-school-grades">Nursery - Grade 12</span></li>
+              <li><i class="ri-money-dollar-circle-line"></i> <strong>Fees:</strong> <span id="modal-school-fees">$6,000 - $12,000/yr</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Facilities</h4>
+            <div class="facilities-tags" id="modal-school-facilities">
+              <!-- Facilities tags -->
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-contact-section">
+          <h4>Admission Contacts</h4>
+          <div class="contact-details-grid">
+            <div><i class="ri-map-pin-line"></i> <span id="modal-school-address">123 Learning Lane, CA</span></div>
+            <div><i class="ri-mail-line"></i> <span id="modal-school-email">contact@apex.edu</span></div>
+            <div><i class="ri-phone-line"></i> <span id="modal-school-phone">+1 (555) 456-7890</span></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modal-apply-btn">Apply Now <i class="ri-arrow-right-line"></i></button>
+          <button class="btn btn-secondary" onclick="app.closeSchoolModal(event)">Back to Directory</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- App Core JS Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
